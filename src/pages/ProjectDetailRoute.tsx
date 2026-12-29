@@ -16,7 +16,7 @@ const projectsBySlug: Record<string, ProjectDetail> = {
   launchgood: launchgoodProject,
   'esg-financed-emissions': esgProject,
   'get-better-together': getBetterTogetherProject,
-  'smart-portfolio-allocator': portfolioProject,
+  'rrsp-refund-portfolio-tools': portfolioProject,
 };
 
 export default function ProjectDetailRoute() {

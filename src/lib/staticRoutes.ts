@@ -7,6 +7,6 @@ export const staticRoutes = [
   "/projects/launchgood",
   "/projects/esg-financed-emissions",
   "/projects/get-better-together",
-  "/projects/smart-portfolio-allocator",
+  "/projects/rrsp-refund-portfolio-tools",
   "/resume",
 ];
