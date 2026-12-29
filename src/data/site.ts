@@ -443,7 +443,7 @@ export const portfolioProject: ProjectDetail = {
     src: '/projects/rrsp-refund-portfolio-tools.webp',
     width: 1280,
     height: 720,
-    alt: 'RRSP Refund Calculator showing an $11,750 estimated refund, next to Smart Portfolio Allocator splitting $11,750 across four ETFs.',
+    alt: 'RRSP Refund Calculator showing a $7,364 estimated refund, next to Smart Portfolio Allocator splitting $7,364 across four ETFs.',
   },
   gallery: [
     {
@@ -451,17 +451,17 @@ export const portfolioProject: ProjectDetail = {
       stillSrc: '/gallery/rrsp-refund-portfolio-tools/rrsp-refund-calculator.webp',
       width: 1920,
       height: 1350,
-      alt: 'RRSP Refund Calculator with $85,000 of income, showing the estimated refund change as the contribution slider moves.',
+      alt: 'RRSP Refund Calculator with $120,000 of income, showing what the next $100 gets back as the contribution slider moves.',
     },
     {
       src: '/gallery/rrsp-refund-portfolio-tools/smart-portfolio-allocator.webp',
       width: 1920,
       height: 1350,
-      alt: 'Smart Portfolio Allocator splitting $11,750 across four ETFs with the Aggressive strategy.',
+      alt: 'Smart Portfolio Allocator splitting $7,364 across four ETFs with the Aggressive strategy.',
     },
   ],
   overview: [
-    'RRSP Refund Calculator answers the question every RRSP season raises: “how much more should I put into my RRSP?” It also answers the sharper one behind it: “how far does each dollar go?” It shows what your next $100 saves in tax, the points where that rate drops, and the contribution that brings your 2026 Ontario income tax to $0, so you can stop where the return stops being worth it to you.',
+    'RRSP Refund Calculator answers the question every RRSP season raises: “how much more should I put into my RRSP?” It also answers the sharper one behind it: “how far does each dollar go?” It shows what your next $100 gets back in 2026 Ontario taxes, where that amount drops, and your average return on everything you add up to your RRSP limit, so you can stop where the return stops being worth it to you.',
     'It is fast and private. Copy a few boxes from your T4 and the answer updates instantly as you move the slider. The tax calculation runs entirely in your browser, with no account, and the amounts you enter stay there unless you choose to send your refund to the allocator.',
     'Smart Portfolio Allocator takes an amount in Canadian dollars and works out how many shares of each ETF to buy at current prices, converting US prices to CAD. You can pick a preset strategy or build your own mix of up to 10 holdings.',
     'The two work as one flow. Once the calculator has an estimated refund, a link opens the allocator with that amount already filled in, so you go from “how much will I get back?” to “what would I buy with it?” in one click.',
@@ -476,7 +476,7 @@ export const portfolioProject: ProjectDetail = {
     {
       title: 'Live Contribution Slider',
       description:
-        'Updates the refund as you drag, and shows where each extra $100 starts saving you less.',
+        'Shows what your next $100 gets back as you drag, and the point where it drops. The range ends at your RRSP limit, or an estimate of it if you don’t enter one.',
       icon: 'sliders',
     },
     {
@@ -644,7 +644,7 @@ export const projects: ProjectSummary[] = [
       src: '/projects/rrsp-refund-portfolio-tools.webp',
       width: 1280,
       height: 720,
-      alt: 'RRSP Refund Calculator showing an $11,750 estimated refund, next to Smart Portfolio Allocator splitting $11,750 across four ETFs.',
+      alt: 'RRSP Refund Calculator showing a $7,364 estimated refund, next to Smart Portfolio Allocator splitting $7,364 across four ETFs.',
     },
   },
 ];
