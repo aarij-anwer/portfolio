@@ -10,6 +10,8 @@ export type SocialLinks = {
 
 export type ImageAsset = {
   src: string;
+  /** For an animated `src`: a still of the same size, shown when the visitor prefers reduced motion. */
+  stillSrc?: string;
   alt: string;
   /** Intrinsic pixel size; rendered as width/height attributes to prevent layout shift. */
   width?: number;

@@ -8,6 +8,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import './project-gallery.css';
+import GalleryImage from '@/components/GalleryImage';
 import type { GalleryProps } from '@/components/ProjectGallery';
 
 // Interactive gallery: Swiper carousel + fullscreen lightbox. Loaded lazily by
@@ -17,8 +18,10 @@ export default function ProjectGalleryCarousel({ images }: GalleryProps) {
   const swiperRef = useRef<any>(null);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
 
+  // Only rendered in the browser (see ProjectGallery), so window is available.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lightboxSlides = images.map((image) => ({
-    src: image.src,
+    src: (reduceMotion && image.stillSrc) || image.src,
     alt: image.alt,
     width: image.width,
     height: image.height,
@@ -46,15 +49,7 @@ export default function ProjectGalleryCarousel({ images }: GalleryProps) {
                 className="relative block aspect-[16/10] w-full cursor-zoom-in border-0 bg-transparent p-0 text-left md:aspect-[21/9]"
                 onClick={() => setLightboxIndex(imageIndex)}
               >
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  loading={imageIndex === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
+                <GalleryImage image={image} eager={imageIndex === 0} />
               </button>
             </SwiperSlide>
           ))}

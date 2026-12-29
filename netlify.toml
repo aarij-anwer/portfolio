@@ -6,6 +6,12 @@
 # so there is no SPA catch-all rewrite: unknown paths get dist/404.html with a
 # real 404 status instead of a soft-404 copy of the home page.
 
+# The allocator's page now covers both it and the RRSP calculator.
+[[redirects]]
+  from = "/projects/smart-portfolio-allocator"
+  to = "/projects/rrsp-refund-portfolio-tools"
+  status = 301
+
 [[headers]]
   for = "/assets/*"
   [headers.values]

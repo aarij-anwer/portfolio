@@ -433,72 +433,113 @@ export const esgProject: ProjectDetail = {
 };
 
 export const portfolioProject: ProjectDetail = {
-  slug: 'smart-portfolio-allocator',
-  title: 'Smart Portfolio Allocator',
-  seoTitle: 'Smart Portfolio Allocator: DCA Investing Tool',
+  slug: 'rrsp-refund-portfolio-tools',
+  title: 'RRSP Refund & Portfolio Tools',
+  seoTitle: 'RRSP Refund Calculator & Smart Portfolio Allocator',
   eyebrow: 'Back to Projects',
   summary:
-    'An intelligent allocation tool designed for Canadian investors to maximize every dollar of their monthly budget for DCA and ETF portfolio building.',
+    'Two linked tools for Canadian investors: one shows how an RRSP contribution grows your tax refund, the other splits that refund across a portfolio of ETFs.',
   heroImage: {
-    src: '/projects/smart-portfolio-allocator.webp',
+    src: '/projects/rrsp-refund-portfolio-tools.webp',
     width: 1280,
     height: 720,
-    alt: 'Smart Portfolio Allocator interface showing strategy selection and share allocation breakdown.',
+    alt: 'RRSP Refund Calculator showing an $11,750 estimated refund, next to Smart Portfolio Allocator splitting $11,750 across four ETFs.',
   },
-  gallery: [],
+  gallery: [
+    {
+      src: '/gallery/rrsp-refund-portfolio-tools/rrsp-refund-calculator-demo.webp',
+      stillSrc: '/gallery/rrsp-refund-portfolio-tools/rrsp-refund-calculator.webp',
+      width: 1920,
+      height: 1350,
+      alt: 'RRSP Refund Calculator with $85,000 of income, showing the estimated refund change as the contribution slider moves.',
+    },
+    {
+      src: '/gallery/rrsp-refund-portfolio-tools/smart-portfolio-allocator.webp',
+      width: 1920,
+      height: 1350,
+      alt: 'Smart Portfolio Allocator splitting $11,750 across four ETFs with the Aggressive strategy.',
+    },
+  ],
   overview: [
-    'Smart Portfolio Allocator is an interactive planning tool designed to take the manual calculation out of monthly Dollar Cost Averaging (DCA). It allows users to choose from preset strategies or create custom mixes with up to 10 holdings.',
-    'Under the hood, I built a custom allocation engine that handles real-time USD to CAD conversions, debounced live quote resolution, and precise purchase calculations.',
-    'To maximize capital efficiency, the algorithm utilizes an initial floor allocation followed by a greedy fill strategy with priority rebalancing. It explicitly shows users how many shares to buy (supporting both whole and fractional shares) and exactly how much cash remains.',
+    'RRSP Refund Calculator answers the question every RRSP season raises: “how much more should I put into my RRSP?” It also answers the sharper one behind it: “how far does each dollar go?” It shows what your next $100 saves in tax, the points where that rate drops, and the contribution that brings your 2026 Ontario income tax to $0, so you can stop where the return stops being worth it to you.',
+    'It is fast and private. Copy a few boxes from your T4 and the answer updates instantly as you move the slider. The tax calculation runs entirely in your browser, with no account, and the amounts you enter stay there unless you choose to send your refund to the allocator.',
+    'Smart Portfolio Allocator takes an amount in Canadian dollars and works out how many shares of each ETF to buy at current prices, converting US prices to CAD. You can pick a preset strategy or build your own mix of up to 10 holdings.',
+    'The two work as one flow. Once the calculator has an estimated refund, a link opens the allocator with that amount already filled in, so you go from “how much will I get back?” to “what would I buy with it?” in one click.',
   ],
   features: [
     {
-      title: 'Intelligent Allocation Engine',
+      title: '2026 Ontario Tax Engine',
       description:
-        'Calculates exact share quantities using a greedy fill algorithm and priority rebalancing, ensuring every dollar is put to work.',
+        'Covers federal and Ontario brackets, CPP and EI credits, the Ontario surtax, the Ontario tax reduction and the Ontario Health Premium.',
       icon: 'calculator',
+    },
+    {
+      title: 'Live Contribution Slider',
+      description:
+        'Updates the refund as you drag, and shows where each extra $100 starts saving you less.',
+      icon: 'sliders',
+    },
+    {
+      title: 'Refund-to-Portfolio Handoff',
+      description:
+        'Passes the refund to the allocator in the link, so there is nothing to retype.',
+      icon: 'globe',
     },
     {
       title: 'Whole & Fractional Shares',
       description:
-        'Flexible calculation modes that support both whole share constraints and fractional share purchasing.',
+        'Splits the amount exactly by weight, or rounds down to whole shares and spends what is left on more shares, starting with the priority holding.',
       icon: 'pie-chart',
     },
     {
-      title: 'Live Quotes & FX Polling',
+      title: 'Live Prices With Fallbacks',
       description:
-        'Integrates debounced ticker resolution and automated 5-minute polling for real-time USD/CAD exchange rates.',
+        'Tries several price sources in turn, caches prices for 5 minutes, and shows no split until every holding has a price.',
       icon: 'globe',
     },
     {
       title: 'Preset & Custom Strategies',
       description:
-        'Enables users to quickly apply curated portfolio mixes or build custom allocations with up to 10 distinct holdings.',
+        'Offers aggressive, balanced and defensive ETF mixes, or a custom mix that is saved in your browser.',
       icon: 'sliders',
     },
   ],
   metrics: [
-    'Engineered a custom greedy-fill allocation algorithm that optimizes leftover cash and handles cross-border (USD/CAD) pricing.',
-    'Optimized API usage by implementing debounced quote resolution and isolated 5-minute background polling for FX rates.',
+    'Matched Wealthsimple’s 2026 Ontario calculator to the dollar in five test cases between $60,000 and $250,000 of income.',
+    'Kept the tax calculation in the browser: the amounts you enter are not sent anywhere, except the refund when you click through to the allocator.',
   ],
   techStack: [
     {
-      label: 'Frontend',
-      items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+      label: 'Both Apps',
+      items: ['React', 'TypeScript', 'Tailwind CSS'],
     },
     {
-      label: 'Core Logic',
-      items: ['Custom Allocation Algorithms', 'Debounced React Hooks'],
+      label: 'RRSP Refund Calculator',
+      items: ['Vite', 'Vitest', 'Cloudflare Pages'],
+    },
+    {
+      label: 'Smart Portfolio Allocator',
+      items: ['Next.js', 'Vercel'],
     },
   ],
   actions: [
     {
-      label: 'View Live Site',
-      href: 'https://smart-portfolio-allocator.vercel.app',
+      label: 'Open RRSP Calculator',
+      href: 'https://rrsptopup.pages.dev/',
       variant: 'primary',
     },
     {
-      label: 'Source Code',
+      label: 'Open Portfolio Allocator',
+      href: 'https://smart-portfolio-allocator.vercel.app/',
+      variant: 'primary',
+    },
+    {
+      label: 'RRSP Source Code',
+      href: 'https://github.com/aarij-anwer/rrsp-refund-calculator',
+      variant: 'secondary',
+    },
+    {
+      label: 'Allocator Source Code',
       href: 'https://github.com/aarij-anwer/stock-investment-calculator',
       variant: 'secondary',
     },
@@ -584,24 +625,26 @@ export const projects: ProjectSummary[] = [
     },
   },
   {
-    slug: 'smart-portfolio-allocator',
-    title: 'Smart Portfolio Allocator',
+    slug: 'rrsp-refund-portfolio-tools',
+    title: 'RRSP Refund & Portfolio Tools',
     summary:
-      'An allocation tool for Canadian investors to optimize DCA strategies. Features a custom greedy-fill algorithm handling live FX rates and fractional shares.',
+      'Two linked tools for Canadian investors: one shows how an RRSP contribution grows your tax refund, the other splits that refund across a portfolio of ETFs.',
     tags: [
       'React',
       'Next.js',
+      'Vite',
       'TypeScript',
       'Tailwind CSS',
+      'Vitest',
       'Algorithms',
       'Financial Modeling',
     ],
-    href: '/projects/smart-portfolio-allocator',
+    href: '/projects/rrsp-refund-portfolio-tools',
     image: {
-      src: '/projects/smart-portfolio-allocator.webp',
+      src: '/projects/rrsp-refund-portfolio-tools.webp',
       width: 1280,
       height: 720,
-      alt: 'Smart Portfolio Allocator interface showing strategy selection and share allocation breakdown.',
+      alt: 'RRSP Refund Calculator showing an $11,750 estimated refund, next to Smart Portfolio Allocator splitting $11,750 across four ETFs.',
     },
   },
 ];
