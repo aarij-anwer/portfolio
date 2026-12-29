@@ -447,10 +447,11 @@ export const portfolioProject: ProjectDetail = {
   },
   gallery: [
     {
-      src: '/gallery/rrsp-refund-portfolio-tools/rrsp-refund-calculator.webp',
+      src: '/gallery/rrsp-refund-portfolio-tools/rrsp-refund-calculator-demo.webp',
+      stillSrc: '/gallery/rrsp-refund-portfolio-tools/rrsp-refund-calculator.webp',
       width: 1920,
       height: 1350,
-      alt: 'RRSP Refund Calculator with $85,000 of income and a $45,000 contribution, showing an $11,750 estimated refund.',
+      alt: 'RRSP Refund Calculator with $85,000 of income, showing the estimated refund change as the contribution slider moves.',
     },
     {
       src: '/gallery/rrsp-refund-portfolio-tools/smart-portfolio-allocator.webp',
@@ -460,7 +461,8 @@ export const portfolioProject: ProjectDetail = {
     },
   ],
   overview: [
-    'RRSP Refund Calculator shows how much more to put in your RRSP to grow your 2026 Ontario tax refund, up to the point where your income tax reaches $0. You copy the boxes from your T4, move a slider, and see the refund change as you go.',
+    'RRSP Refund Calculator answers the question every RRSP season raises: “how much more should I put into my RRSP?” It also answers the sharper one behind it: “how far does each dollar go?” It shows what your next $100 saves in tax, the points where that rate drops, and the contribution that brings your 2026 Ontario income tax to $0, so you can stop where the return stops being worth it to you.',
+    'It is fast and private. Copy a few boxes from your T4 and the answer updates instantly as you move the slider. The tax calculation runs entirely in your browser, with no account, and the amounts you enter stay there unless you choose to send your refund to the allocator.',
     'Smart Portfolio Allocator takes an amount in Canadian dollars and works out how many shares of each ETF to buy at current prices, converting US prices to CAD. You can pick a preset strategy or build your own mix of up to 10 holdings.',
     'The two work as one flow. Once the calculator has an estimated refund, a link opens the allocator with that amount already filled in, so you go from “how much will I get back?” to “what would I buy with it?” in one click.',
   ],

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ComponentType } from 'react';
+import GalleryImage from '@/components/GalleryImage';
 import type { ImageAsset } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -50,15 +51,7 @@ function StaticStrip({ images }: GalleryProps) {
     <div className="flex overflow-hidden rounded-3xl border border-outline-variant bg-surface-container-low">
       {images.map((image, imageIndex) => (
         <div key={image.src} className="relative aspect-[16/10] w-full flex-none md:aspect-[21/9]">
-          <img
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            loading={imageIndex === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          <GalleryImage image={image} eager={imageIndex === 0} />
         </div>
       ))}
     </div>
